@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>My Wishlist</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Optional: keep your global CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+         :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --dark: #020617;
+            --white: #ffffff;
+            --gray: #9ca3af;
+            --card-bg: #020617;
+            --border-soft: rgba(148, 163, 184, 0.35);
+            --radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* NAVBAR */
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.1rem 5%;
+            background: rgba(15, 23, 42, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--gray);
+            position: relative;
+        }
+        
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+        
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: #0f172a;
+            border-radius: 999px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        /* PAGE LAYOUT */
+        
+        .container {
+            max-width: 1200px;
+            margin: 2.5rem auto 3.5rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+        /* GRID */
+        
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.8rem;
+        }
+        
+        .empty {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        /* CARD */
+        
+        .car-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+            overflow: hidden;
+        }
+        
+        .car-img-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .car-img {
+            height: 190px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .car-card:hover .car-img {
+            transform: scale(1.06);
+        }
+        
+        .badge {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            background: rgba(15, 23, 42, 0.95);
+            color: #e5e7eb;
+        }
+        
+        .card-details {
+            padding: 1.3rem 1.3rem 1.2rem;
+        }
+        
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .card-sub {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 0.7rem;
+        }
+        
+        .card-meta {
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.8rem;
+            border-top: 1px solid #1f2937;
+            font-size: 0.8rem;
+        }
+        
+        .remove-btn {
+            background: transparent;
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            border-radius: 999px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: 0.25s ease;
+        }
+        
+        .remove-btn:hover {
+            background: #ef4444;
+            color: #0b1120;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .container {
+                margin-top: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Car<span>Space</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse</a></li>
+            <li><a href="wishlist.html" class="active">Saved</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html" class="btn">Login</a></li>
+            <li><a href="checkout.html" class="btn">Checkout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2>My Saved Cars ❤️</h2>
+        <p class="subtitle">Cars you save on the Browse page will appear here.</p>
+
+        <div id="wishlistGrid" class="car-grid" style="margin-top:20px;"></div>
+        <p id="emptyState" class="empty" style="display:none;">
+            No saved cars yet. Go to <a href="browse.html" style="color:#f97316;">Browse</a> and save a few.
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

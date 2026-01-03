@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | CarSpace</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+         :root {
+            --primary-color: #f97316;
+            --primary-dark: #ea580c;
+            --background-color: #0f172a0f;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --muted: #64748b;
+        }
+        
+        body {
+            perspective: 1200px;
+            background: radial-gradient(circle at top, #0f172a, #020617);
+        }
+        /* ABOUT CONTENT WRAPPER */
+        
+        .content-section {
+            max-width: 960px;
+            margin: 60px auto;
+            padding: 28px 24px 32px;
+            background-color: rgba(15, 23, 42, 0.94);
+            border-radius: 18px;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.75);
+            color: #e5e7eb;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .content-section::before {
+            content: "";
+            position: absolute;
+            inset: -30%;
+            background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.16), transparent 60%), radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.18), transparent 60%);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        
+        .content-inner {
+            position: relative;
+            z-index: 1;
+            transform-style: preserve-3d;
+        }
+        
+        .content-section h1,
+        .content-section h2 {
+            color: #f9fafb;
+        }
+        
+        .content-section h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .content-section h2 {
+            font-size: 1.4rem;
+            margin-top: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .content-section p {
+            font-size: 0.96rem;
+            color: #cbd5f5;
+            margin-bottom: 0.8rem;
+        }
+        /* 3D CARD ROWS (mission / vision / values) */
+        
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        
+        .mv-card {
+            background: #020617;
+            border-radius: 16px;
+            padding: 18px 16px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.6);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            will-change: transform;
+        }
+        
+        .mv-card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at top, rgba(249, 115, 22, 0.22), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        
+        .mv-card:hover::before {
+            opacity: 1;
+        }
+        
+        .mv-card:hover {
+            transform: translateY(-6px) rotateX(7deg) rotateY(-5deg) translateZ(20px);
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.9);
+            border-color: rgba(248, 250, 252, 0.45);
+        }
+        
+        .mv-tag {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #fbbf24;
+            margin-bottom: 0.35rem;
+        }
+        
+        .mv-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+            color: #f9fafb;
+        }
+        
+        .mv-card p {
+            font-size: 0.9rem;
+            color: #cbd5f5;
+            margin-bottom: 0;
+        }
+        /* FOUNDER + STATS */
+        
+        .founder-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 24px;
+            margin-top: 16px;
+            align-items: center;
+        }
+        
+        .founder-text p {
+            margin-bottom: 0.7rem;
+        }
+        
+        .stats-card {
+            background: #020617;
+            border-radius: 16px;
+            padding: 16px 16px 18px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.7);
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-4px) rotateX(5deg) rotateY(4deg) translateZ(18px);
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85);
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.35rem;
+            font-size: 0.9rem;
+            color: #e5e7eb;
+        }
+        
+        .stats-row span:first-child {
+            color: #9ca3af;
+        }
+        
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.55);
+            margin-top: 6px;
+        }
+        /* SCROLL REVEAL BASE */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            transform-origin: center;
+            will-change: transform, opacity;
+        }
+        
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        @media (max-width: 768px) {
+            .content-section {
+                margin: 40px 16px;
+                padding: 22px 18px 26px;
+            }
+            .founder-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header style="background-color: var(--text-color); padding: 15px 0;">
+        <nav>
+            <div class="logo">Car<span>Space</span></div>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="browse.html">Browse</a></li>
+                <li><a href="wishlist.html">Saved</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn">Login</a></li>
+                <li><a href="checkout.html" class="btn">Checkout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="content-section reveal" id="aboutTop">
+        <div class="content-inner">
+            <h1>Our story</h1>
+            <p>
+                CarSpace began in 2023 with a simple goal: make renting a quality car as easy as booking a cab, while keeping pricing transparent and experiences memorable. Inspired by global leaders in the rental space, the platform focuses on reliable vehicles, verified
+                hosts, and seamless digital journeys for both daily commuters and travellers.[web:99][web:102][web:108][web:116]
+            </p>
+            <p>
+                Today CarSpace connects guests and car owners across multiple cities, offering everything from fuel‑efficient hatchbacks to premium EVs for business trips, airport runs, weddings, and weekend getaways. Every trip is backed by standard insurance, curated
+                hosts, and support that stays with the user from key‑handover to car return.[web:102][web:108][web:116]
+            </p>
+
+            <div class="mv-grid">
+                <article class="mv-card reveal">
+                    <div class="mv-tag">Mission</div>
+                    <h3>Stress‑free car rentals</h3>
+                    <p>
+                        Provide a smooth, technology‑driven car rental experience that feels effortless, safe, and fairly priced—whether bookings are for a few hours or a long road trip.[web:99][web:108][web:105]
+                    </p>
+                </article>
+
+                <article class="mv-card reveal">
+                    <div class="mv-tag">Vision</div>
+                    <h3>Trusted mobility companion</h3>
+                    <p>
+                        Become the most trusted car‑sharing marketplace in every city served, known for dependable cars, helpful hosts, and a consistently delightful guest experience.[web:102][web:108][web:111]
+                    </p>
+                </article>
+
+                <article class="mv-card reveal">
+                    <div class="mv-tag">Values</div>
+                    <h3>Safety, transparency, care</h3>
+                    <p>
+                        Focus on clearly shown pricing, well‑maintained fleets, responsive support, and fair policies for both guests and hosts, so every booking feels confident and secure.[web:99][web:102][web:108]
+                    </p>
+                </article>
+            </div>
+
+            <h2>Meet the founder</h2>
+            <div class="founder-grid">
+                <div class="founder-text">
+                    <p>
+                        Mahiiiiiiiiiiiiiiiiii started CarSpace after years of seeing how confusing, paper‑heavy rentals created friction for both travellers and local owners. With a background in product design and a passion for clean, minimal interfaces, the focus is on building
+                        journeys that feel fast, intuitive, and trustworthy end‑to‑end.
+                    </p>
+                    <p>
+                        The team constantly experiments with smarter search, dynamic pricing, and richer safety checks so that every car listed on the platform feels like borrowing a vehicle from a trusted friend rather than a generic agency counter.
+                    </p>
+                </div>
+
+                <aside class="stats-card reveal">
+                    <h3 style="margin-bottom: 0.6rem; font-size: 1.05rem;">By the numbers</h3>
+                    <div class="stats-row">
+                        <span>Cities served</span>
+                        <span>25+ (and growing)</span>
+                    </div>
+                    <div class="stats-row">
+                        <span>Active cars</span>
+                        <span>1,200+ live listings</span>
+                    </div>
+                    <div class="stats-row">
+                        <span>Average rating</span>
+                        <span>4.8 / 5.0</span>
+                    </div>
+                    <div class="stats-row">
+                        <span>Trips completed</span>
+                        <span>20,000+ safe drives</span>
+                    </div>
+                    <div class="badge-pill">
+                        <span>🚗</span>
+                        <span>Every ride insured & verified</span>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 3D tilt for cards (mission / vision / values + stats wrapper)
+        const tiltCards = document.querySelectorAll(".mv-card, .stats-card, .content-section");
+
+        tiltCards.forEach((card) => {
+            const maxTilt = 10;
+
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -maxTilt;
+                const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+                card.style.transform =
+                    "rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) translateZ(20px)";
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "";
+            });
+        }); // similar to common 3D tilt card patterns.[web:81][web:106][web:114]
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("reveal-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.18
+            }
+        );
+
+        revealEls.forEach((el) => observer.observe(el)); // scroll‑driven animation style.[web:104][web:112][web:115]
+    </script>
+</body>
+
+</html>

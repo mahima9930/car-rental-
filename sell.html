@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sell Car</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Car<span>Space</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+    <div class="form-container">
+        <h2 style="text-align:center; margin-bottom:2rem;">List Your Car</h2>
+        <form onsubmit="handleSell(event)">
+            <div class="form-group"><label>Make</label><select id="make"><option>Tesla</option><option>BMW</option><option>Toyota</option><option>Honda</option></select></div>
+            <div class="form-group"><label>Model</label><input type="text" id="model" required></div>
+            <div class="form-group"><label>Year</label><input type="number" id="year" required></div>
+            <div class="form-group"><label>Price ($/Day)</label><input type="number" id="price" required></div>
+            <div class="form-group"><label>KM Driven</label><input type="text" id="km" required></div>
+            <button class="btn" style="width:100%">Submit Listing</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

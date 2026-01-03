@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Browse Cars | CarSpace</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --dark: #020617;
+            --white: #ffffff;
+            --gray: #9ca3af;
+            --border: #1f2937;
+            --radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        body {
+            background: var(--dark);
+            color: var(--white);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* NAVBAR */
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(2, 6, 23, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav a {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        nav a.active,
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: #020617;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        /* HERO */
+        
+        .page-hero {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .page-hero h1 {
+            font-size: 2rem;
+        }
+        
+        .page-hero p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .search-input {
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #020617;
+            color: white;
+            min-width: 230px;
+        }
+        
+        .filter-pill {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px dashed var(--border);
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+        /* GRID */
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 1.5rem 3rem;
+        }
+        
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+        /* CARD */
+        
+        .car-card {
+            background: #020617;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+        
+        .car-card.reveal-visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .car-img {
+            height: 190px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .save-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(2, 6, 23, 0.9);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        
+        .save-btn.saved {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .card-details {
+            padding: 1.2rem;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .card-sub {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+        
+        .no-results {
+            text-align: center;
+            color: var(--gray);
+            margin-top: 1.5rem;
+        }
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">Car<span>Space</span></div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active">Browse</a></li>
+            <li><a href="wishlist.html">Saved</a></li>
+            <li><a href="#" class="btn">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="page-hero">
+        <div>
+            <h1>Available cars near you</h1>
+            <p>Search cars by brand or model</p>
+        </div>
+        <div>
+            <input id="searchBox" class="search-input" placeholder="Search Tesla, BMW..." />
+            <span class="filter-pill" id="resultCount">0 cars</span>
+        </div>
+    </section>
+
+    <!-- GRID -->
+    <div class="container">
+        <div id="carGrid" class="car-grid"></div>
+        <p id="noResults" class="no-results" style="display:none;">No cars found</p>
+    </div>
+
+    <footer>© 2024 CarSpace</footer>
+
+    <script>
+        const cars = [{
+            id: 1,
+            make: "Tesla",
+            model: "Model 3",
+            year: 2022,
+            price: 120,
+            fuel: "Electric",
+            img: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?q=80&w=800"
+        }, {
+            id: 2,
+            make: "BMW",
+            model: "X3",
+            year: 2021,
+            price: 110,
+            fuel: "Diesel",
+            img: "https://images.unsplash.com/photo-1542365970-a92647e52b88?q=80&w=800"
+        }, {
+            id: 3,
+            make: "Audi",
+            model: "A6",
+            year: 2020,
+            price: 130,
+            fuel: "Diesel",
+            img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=800"
+        }, {
+            id: 4,
+            make: "Hyundai",
+            model: "Creta",
+            year: 2022,
+            price: 42,
+            fuel: "Petrol",
+            img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=800"
+        }, {
+            id: 5,
+            make: "Tata",
+            model: "Nexon EV",
+            year: 2023,
+            price: 30,
+            fuel: "Electric",
+            img: "https://images.unsplash.com/photo-1594501581721-9f4b87e3a26b?q=80&w=800"
+        }];
+
+        localStorage.setItem("cars_db", JSON.stringify(cars));
+        if (!localStorage.getItem("wishlist_db")) {
+            localStorage.setItem("wishlist_db", JSON.stringify([]));
+        }
+
+        const carGrid = document.getElementById("carGrid");
+        const searchBox = document.getElementById("searchBox");
+        const resultCount = document.getElementById("resultCount");
+        const noResults = document.getElementById("noResults");
+
+        const getWishlist = () => JSON.parse(localStorage.getItem("wishlist_db"));
+
+        function renderCars(text = "") {
+            const wishlist = getWishlist();
+            const list = cars.filter(c =>
+                (c.make + c.model).toLowerCase().includes(text.toLowerCase())
+            );
+
+            carGrid.innerHTML = "";
+            resultCount.textContent = `${list.length} cars`;
+
+            if (!list.length) {
+                noResults.style.display = "block";
+                return;
+            }
+            noResults.style.display = "none";
+
+            list.forEach(car => {
+                carGrid.innerHTML += `
+        <div class="car-card">
+          <div style="position:relative">
+            <img src="${car.img}" class="car-img">
+            <button class="save-btn ${wishlist.includes(car.id) ? "saved" : ""}" onclick="toggleSave(${car.id})">
+              ${wishlist.includes(car.id) ? "♥ Saved" : "♡ Save"}
+            </button>
+          </div>
+          <div class="card-details">
+            <div class="card-title">${car.make} ${car.model}</div>
+            <div class="card-sub">${car.year} • ${car.fuel}</div>
+            <div class="card-footer">
+              <span class="price">₹${car.price}L</span>
+              <button class="btn-outline">View</button>
+            </div>
+          </div>
+        </div>`;
+            });
+
+            reveal();
+        }
+
+        function toggleSave(id) {
+            let wishlist = getWishlist();
+            wishlist = wishlist.includes(id) ?
+                wishlist.filter(x => x !== id) : [...wishlist, id];
+            localStorage.setItem("wishlist_db", JSON.stringify(wishlist));
+            renderCars(searchBox.value);
+        }
+
+        function reveal() {
+            document.querySelectorAll(".car-card").forEach((c, i) => {
+                setTimeout(() => c.classList.add("reveal-visible"), i * 80);
+            });
+        }
+
+        searchBox.addEventListener("input", e => renderCars(e.target.value));
+        renderCars();
+    </script>
+
+</body>
+
+</html>

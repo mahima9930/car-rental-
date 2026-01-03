@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarSpace | Premium Car Rentals</title>
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+
+    <style>
+         :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --bg-main: #020617;
+            --bg-elevated: #020617;
+            --bg-nav: rgba(15, 23, 42, 0.95);
+            --bg-card: #020617;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-soft: rgba(148, 163, 184, 0.28);
+            --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.9);
+            --radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.25s;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            background: var(--primary);
+            color: #0f172a;
+            border-radius: 999px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.6);
+            font-size: 0.95rem;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(249, 115, 22, 0.8);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #0f172a;
+        }
+        /* NAVBAR */
+        
+        nav.nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        /* MOBILE NAV */
+        
+        .nav-toggle {
+            display: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+            background: #020617;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        
+        .nav-toggle span,
+        .nav-toggle span::before,
+        .nav-toggle span::after {
+            content: "";
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--text-main);
+            border-radius: 999px;
+            transition: 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-toggle span::before {
+            top: -6px;
+            position: absolute;
+        }
+        
+        .nav-toggle span::after {
+            top: 6px;
+            position: absolute;
+        }
+        
+        .nav-toggle.active span {
+            background: transparent;
+        }
+        
+        .nav-toggle.active span::before {
+            transform: translateY(6px) rotate(45deg);
+        }
+        
+        .nav-toggle.active span::after {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+        /* HERO */
+        
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 480px;
+            max-height: 900px;
+            overflow: hidden;
+            color: var(--text-main);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(0, 0, 0, 0.6), #020617), linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+            z-index: 1;
+        }
+        
+        .hero-swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hero-slide {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-slide:nth-child(1) {
+            background-image: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920&auto=format&fit=crop");
+        }
+        
+        .hero-slide-2 {
+            background-image: url("pictures/img1.avif");
+        }
+        
+        .hero-slide-3 {
+            background-image: url("pictures/img2.webp");
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 720px;
+            padding: 0 1.5rem;
+            animation: heroFadeIn 1.2s ease-out forwards;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            color: #cbd5f5;
+        }
+        
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .hero-actions .btn:first-child {
+            animation: buttonFloat 2.4s ease-in-out infinite;
+        }
+        
+        .swiper-pagination-bullet {
+            background: rgba(248, 250, 252, 0.6);
+        }
+        
+        .swiper-pagination-bullet-active {
+            background: var(--primary);
+        }
+        
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #e5e7eb;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+        /* SECTION HEADERS */
+        
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 3rem auto;
+        }
+        
+        .section-head h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-head p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+        /* GRID LAYOUTS */
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 3.5rem;
+            align-items: center;
+        }
+        
+        @media (max-width: 900px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+        /* CARD‑LIKE BLOCKS */
+        
+        .step-card,
+        .testimonial-card {
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            position: relative;
+            overflow: hidden;
+            transform-origin: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .step-card::before,
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at top, rgba(249, 115, 22, 0.17), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 0;
+        }
+        
+        .step-card:hover::before,
+        .testimonial-card:hover::before {
+            opacity: 1;
+        }
+        
+        .step-card:hover,
+        .testimonial-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 22px 60px rgba(15, 23, 42, 0.95);
+        }
+        
+        .step-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.3rem;
+            background: rgba(249, 115, 22, 0.15);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-inline: auto;
+            margin-bottom: 1.4rem;
+        }
+        
+        .step-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            text-align: center;
+        }
+        
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        /* FEATURE BLOCK */
+        
+        .bg-block {
+            background: #020617;
+            padding: 3.5rem 0;
+        }
+        
+        .feature-img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transform-origin: center;
+        }
+        
+        .feature-content h2 {
+            font-size: 2.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.25;
+        }
+        
+        .feature-item {
+            margin-bottom: 1.1rem;
+        }
+        
+        .feature-item h4 {
+            margin-bottom: 0.2rem;
+            font-size: 1rem;
+        }
+        
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* TESTIMONIALS */
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-text {
+            color: #cbd5f5;
+            font-style: italic;
+            font-size: 0.96rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .user-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .user-profile h4 {
+            font-size: 0.95rem;
+        }
+        
+        .user-profile span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        /* FOOTER */
+        
+        footer {
+            background: #020617;
+            color: var(--text-main);
+            padding: 4rem 0 2rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid #1e293b;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .footer-col h3 {
+            margin-bottom: 1.3rem;
+            font-size: 1rem;
+        }
+        
+        .footer-col p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-col a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+        
+        .logo-footer {
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+        
+        .logo-footer span {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        /* SCROLL‑REVEAL */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        
+        .reveal-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+        /* KEYFRAMES */
+        
+        @keyframes heroFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes buttonFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 900px) {
+            nav.nav {
+                padding-inline: 1.5rem;
+            }
+            .nav-toggle {
+                display: inline-flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 64px;
+                right: 0;
+                left: 0;
+                background: #020617;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.2rem;
+                padding: 1.5rem;
+                transform: translateY(-120%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.35s ease, opacity 0.35s ease;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-link {
+                color: var(--text-main);
+            }
+            .hero {
+                height: 70vh;
+            }
+            .hero-content h1 {
+                font-size: 2.1rem;
+            }
+            .hero-subtitle {
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                margin: 2.5rem auto;
+                padding: 0 1.2rem;
+            }
+            .section-head {
+                margin-bottom: 2.2rem;
+            }
+            .step-card,
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+            footer {
+                padding: 3rem 0 1.8rem 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="nav">
+        <div class="logo">Car<span>Space</span></div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span>
+    </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active nav-link">Home</a></li>
+            <li><a href="browse.html" class="nav-link">Browse</a></li>
+            <li><a href="wishlist.html" class="nav-link">Saved</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="login.html" class="btn">Login</a></li>
+            <li><a href="checkout.html" class="btn">Checkout</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+        <div class="hero-overlay"></div>
+
+        <div class="swiper mySwiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide hero-slide">
+                    <div class="hero-content">
+                        <h1>Find your drive.</h1>
+                        <p class="hero-subtitle">
+                            The world's biggest peer‑to‑peer car sharing marketplace.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="browse.html" class="btn">Browse Cars</a>
+                            <a href="sell.html" class="btn btn-outline">List Your Car</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide hero-slide hero-slide-2">
+                    <div class="hero-content">
+                        <h1>Luxury, on demand.</h1>
+                        <p class="hero-subtitle">
+                            From daily drives to dream supercars, rent what fits your vibe.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="browse.html" class="btn">Explore Luxury</a>
+                            <a href="about.html" class="btn btn-outline">Why CarSpace?</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide hero-slide hero-slide-3">
+                    <div class="hero-content">
+                        <h1>Host your car.</h1>
+                        <p class="hero-subtitle">
+                            Earn up to 3× more by sharing your idle car with trusted guests.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="sell.html" class="btn">Start Hosting</a>
+                            <a href="#how" class="btn btn-outline">How it works</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </header>
+
+    <!-- HOW IT WORKS -->
+    <section class="container" id="how">
+        <div class="section-head reveal">
+            <h2>How it works</h2>
+            <p>Rent a car in 3 simple steps.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-icon">📍</div>
+                <h3>1. Choose a location</h3>
+                <p>Find the perfect car near you from a large network of trusted hosts.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">📅</div>
+                <h3>2. Pick a date</h3>
+                <p>Select your dates and book instantly via a secure platform.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">🚗</div>
+                <h3>3. Book your car</h3>
+                <p>Grab the keys and hit the road with insurance already included.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR CATEGORIES -->
+    <section class="container">
+        <div class="section-head reveal">
+            <h2>Popular categories</h2>
+            <p>Whatever the occasion, there is a CarSpace ride for you.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-icon">🏙️</div>
+                <h3>City commutes</h3>
+                <p>Fuel‑efficient hatchbacks and sedans for office runs and errands.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">🌄</div>
+                <h3>Weekend getaways</h3>
+                <p>Comfortable SUVs with extra boot space for trips with friends and family.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">💍</div>
+                <h3>Occasions & events</h3>
+                <p>Premium and luxury cars for weddings, VIP pickups, and special days.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">⚡</div>
+                <h3>Electric experience</h3>
+                <p>Try the latest EVs and enjoy silent, powerful electric driving.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE BLOCK -->
+    <section class="bg-block">
+        <div class="container feature-grid">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto-format&fit=crop" alt="Luxury Car" class="feature-img reveal-left" />
+
+            <div class="feature-content reveal-right">
+                <h2>Endless options.<br />Unbeatable prices.</h2>
+
+                <div class="feature-item">
+                    <h4>🛡️ Full insurance included</h4>
+                    <p>Every trip is covered by a comprehensive insurance policy.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>🚫 Free cancellation</h4>
+                    <p>Cancel up to 24 hours before your trip for a full refund.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>🎧 24/7 support</h4>
+                    <p>Support is available anytime to help with your trip.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>📍 Doorstep delivery</h4>
+                    <p>Get your car delivered to your home or office in select cities.</p>
+                </div>
+
+                <a href="about.html" class="btn btn-outline">Learn more</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE CARSPACE -->
+    <section class="container">
+        <div class="section-head reveal">
+            <h2>Why drivers love CarSpace</h2>
+            <p>Built for safety, flexibility, and transparency.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-icon">🔐</div>
+                <h3>Verified hosts & guests</h3>
+                <p>Every account is identity‑verified to keep the community safe.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">💳</div>
+                <h3>Secure payments</h3>
+                <p>Instant UPI, card, and net banking payments with bank‑grade security.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">📈</div>
+                <h3>Transparent pricing</h3>
+                <p>Clear daily rates, taxes, and deposits with no hidden charges.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-icon">🧰</div>
+                <h3>Well‑maintained cars</h3>
+                <p>Regularly serviced vehicles with checks before and after every trip.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container">
+        <h2 class="section-title reveal">Loved by thousands</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card reveal">
+                <p class="testimonial-text">
+                    "The best experience renting a car. The host was amazing and the car was pristine."
+                </p>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="user-img" alt="User" />
+                    <div>
+                        <h4>James Carter</h4>
+                        <span>Rented a Tesla Model 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <p class="testimonial-text">
+                    "Super easy to list my car and earn extra income. The platform handles everything securely."
+                </p>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" class="user-img" alt="User" />
+                    <div>
+                        <h4>Sarah Jenkins</h4>
+                        <span>Host (Toyota Fortuner)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <p class="testimonial-text">
+                    "Saved my weekend trip. My car broke down and a replacement was booked in 10 minutes."
+                </p>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" class="user-img" alt="User" />
+                    <div>
+                        <h4>Michael Ross</h4>
+                        <span>Rented a BMW M4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS / CTA -->
+    <section class="bg-block">
+        <div class="container feature-grid">
+            <div class="feature-content reveal-left">
+                <h2>Growing every day.</h2>
+                <div class="feature-item">
+                    <h4>🌍 120+ cities</h4>
+                    <p>Available across major metros and tier‑2 cities with constant expansion.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🚘 10,000+ cars</h4>
+                    <p>From compact hatchbacks to supercars, find exactly what is needed.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>⭐ 4.8/5 average rating</h4>
+                    <p>Thousands of five‑star trips from happy guests and hosts.</p>
+                </div>
+                <a href="browse.html" class="btn">Start your first trip</a>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1000&auto=format&fit=crop" alt="City driving" class="feature-img reveal-right" />
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo logo-footer">Car<span>Space</span></div>
+                <p>The leading marketplace for car sharing. Drive the future today.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="about.html">About us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="contact.html">Help Center</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Trust &amp; Safety</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Social</h3>
+                <ul>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 CarSpace Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <!-- Main JS -->
+    <script>
+        const heroSwiper = new Swiper(".mySwiper", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            effect: "fade",
+            loop: true,
+            fadeEffect: {
+                crossFade: true
+            },
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        navToggle.addEventListener("click", () => {
+            navToggle.classList.toggle("active");
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                navToggle.classList.remove("active");
+                navLinks.classList.remove("open");
+            });
+        });
+
+        document.querySelectorAll("a[href^='#']").forEach((link) => {
+            link.addEventListener("click", (e) => {
+                const href = link.getAttribute("href");
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            });
+        });
+
+        const revealElements = document.querySelectorAll(
+            ".reveal, .reveal-left, .reveal-right"
+        );
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("reveal-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.18
+            }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>
