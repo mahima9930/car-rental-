@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <title>Browse Cars | CarSpace</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <style>
-         :root {
+        :root {
             --primary: #f97316;
             --primary-dark: #ea580c;
             --dark: #020617;
+            --dark-soft: #0b1220;
             --white: #ffffff;
             --gray: #9ca3af;
-            --border: #1f2937;
+            --card-bg: #020617;
+            --border-soft: rgba(148, 163, 184, 0.35);
             --radius: 16px;
+            --success: #16a34a;
         }
         
         * {
@@ -28,30 +27,48 @@
         }
         
         body {
-            background: var(--dark);
+            background-color: var(--dark);
             color: var(--white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
         }
         
         a {
             text-decoration: none;
             color: inherit;
+            transition: 0.3s;
         }
-        /* NAVBAR */
+        
+        ul {
+            list-style: none;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+        }
         
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 5%;
-            background: rgba(2, 6, 23, 0.95);
+            padding: 1.1rem 5%;
+            background: rgba(15, 23, 42, 0.95);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
         }
         
         .logo {
             font-size: 1.5rem;
             font-weight: 700;
+            color: var(--white);
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
         
         .logo span {
@@ -61,316 +78,856 @@
         nav ul {
             display: flex;
             gap: 1.5rem;
-            list-style: none;
             align-items: center;
         }
         
         nav a {
-            font-size: 0.9rem;
+            font-weight: 500;
+            font-size: 0.95rem;
             color: var(--gray);
+            position: relative;
         }
         
-        nav a.active,
-        nav a:hover {
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover,
+        nav a.active {
             color: var(--primary);
         }
         
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+        
         .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
             background: var(--primary);
-            color: #020617;
-            padding: 8px 18px;
+            color: #0f172a;
             border-radius: 999px;
             font-weight: 600;
-            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.6);
+            font-size: 0.9rem;
+            gap: 6px;
+            white-space: nowrap;
         }
-        /* HERO */
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(249, 115, 22, 0.8);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #0f172a;
+        }
         
         .page-hero {
             max-width: 1200px;
-            margin: 2rem auto;
+            margin: 2.5rem auto 1.5rem auto;
             padding: 0 1.5rem;
             display: flex;
-            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: center;
         }
         
-        .page-hero h1 {
+        .page-hero-text h1 {
             font-size: 2rem;
+            margin-bottom: 0.3rem;
         }
         
-        .page-hero p {
+        .page-hero-text p {
+            font-size: 0.95rem;
             color: var(--gray);
-            font-size: 0.9rem;
+        }
+        
+        .page-hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
         }
         
         .search-input {
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 999px;
-            border: 1px solid var(--border);
+            border: 1px solid #4b5563;
+            min-width: 220px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.25s ease;
             background: #020617;
-            color: white;
-            min-width: 230px;
+            color: var(--white);
+        }
+        
+        .search-input::placeholder {
+            color: #6b7280;
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
         }
         
         .filter-pill {
             padding: 8px 14px;
             border-radius: 999px;
-            border: 1px dashed var(--border);
             font-size: 0.8rem;
+            border: 1px dashed #4b5563;
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .filter-panel {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: flex-start;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .filter-panel.active {
+            display: flex;
+        }
+
+        .filter-content {
+            background: #0b1220;
+            width: 360px;
+            padding: 2rem 1.5rem;
+            max-height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .filter-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .filter-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--white);
+            transition: 0.2s ease;
+        }
+
+        .filter-close:hover {
             color: var(--primary);
         }
-        /* GRID */
-        
+
+        .filter-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #e5e7eb;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: 0.2s ease;
+        }
+
+        .filter-option:hover {
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .filter-option label {
+            margin: 0;
+            font-weight: 400;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .filter-range {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-range input {
+            flex: 1;
+            padding: 8px;
+            background: #020617;
+            border: 1px solid #4b5563;
+            border-radius: 6px;
+            color: var(--white);
+            font-size: 0.85rem;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .filter-actions button {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-apply {
+            background: var(--primary);
+            color: #0f172a;
+        }
+
+        .filter-apply:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .filter-reset {
+            background: transparent;
+            border: 1px solid #4b5563;
+            color: var(--white);
+        }
+
+        .filter-reset:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-toggle {
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid #4b5563;
+            color: var(--white);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .filter-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
         .container {
             max-width: 1200px;
-            margin: auto;
-            padding: 0 1.5rem 3rem;
+            margin: 0 auto 3.5rem auto;
+            padding: 0 1.5rem;
         }
         
         .car-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.8rem;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
         }
-        /* CARD */
+        
+        .no-results {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
         
         .car-card {
-            background: #020617;
+            background: var(--card-bg);
             border-radius: var(--radius);
             overflow: hidden;
-            border: 1px solid var(--border);
-            transform: translateY(20px);
+            position: relative;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.9);
+            transform-origin: center;
+            transform: translateY(20px) scale(0.98);
             opacity: 0;
-            transition: 0.4s ease;
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.4s ease, opacity 0.4s ease;
         }
         
         .car-card.reveal-visible {
-            transform: translateY(0);
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .car-card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at top, rgba(249, 115, 22, 0.2), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+            mix-blend-mode: screen;
+        }
+        
+        .car-card:hover::before {
             opacity: 1;
         }
         
+        .car-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 26px 60px rgba(15, 23, 42, 1);
+        }
+        
+        .car-img-wrap {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 210px;
+            width: 100%;
+            min-height: 210px;
+        }
+
+        .car-img-skeleton {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+            background-size: 200% 100%;
+            animation: loading 2s infinite;
+            z-index: 1;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
         .car-img {
-            height: 190px;
+            height: 100%;
             width: 100%;
             object-fit: cover;
+            transition: transform 0.5s ease, opacity 0.3s ease;
+            opacity: 1;
+            position: relative;
+            z-index: 2;
+            filter: brightness(1) contrast(1.05);
+            display: block;
+        }
+
+        .car-img.loading {
+            opacity: 0;
+        }
+        
+        .car-card:hover .car-img {
+            transform: scale(1.08);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .image-badge {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            color: #94a3b8;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .badge {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 2;
+        }
+        
+        .badge span {
+            font-size: 0.75rem;
         }
         
         .save-btn {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(2, 6, 23, 0.9);
-            border: 1px solid var(--border);
-            color: white;
-            padding: 6px 10px;
+            top: 14px;
+            right: 14px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.7);
             border-radius: 999px;
+            padding: 6px 10px;
             cursor: pointer;
             font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #e5e7eb;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.8);
+            transition: 0.25s ease;
+            z-index: 2;
+        }
+        
+        .save-btn span.icon {
+            font-size: 0.95rem;
         }
         
         .save-btn.saved {
-            color: var(--primary);
-            border-color: var(--primary);
+            color: #f97316;
+            border-color: #f97316;
+            background: rgba(15, 23, 42, 0.95);
+        }
+        
+        .save-btn:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 1);
         }
         
         .card-details {
-            padding: 1.2rem;
+            padding: 1.4rem 1.4rem 1.3rem 1.4rem;
+            position: relative;
+            z-index: 1;
         }
         
         .card-title {
+            font-size: 1.05rem;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 0.25rem;
+            color: #f9fafb;
         }
         
         .card-sub {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--gray);
-            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0.7rem;
+        }
+        
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: var(--gray);
+            margin-bottom: 0.8rem;
+        }
+        
+        .meta-pill {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #020617;
+            border: 1px solid rgba(148, 163, 184, 0.55);
+        }
+        
+        .card-rating {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 0.8rem;
+        }
+        
+        .stars {
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 2px;
         }
         
         .card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid var(--border);
-            padding-top: 10px;
+            padding-top: 0.9rem;
+            border-top: 1px solid #1f2937;
         }
         
         .price {
+            font-size: 1.15rem;
             font-weight: 700;
             color: var(--primary);
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
         }
         
-        .btn-outline {
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            background: transparent;
-            padding: 6px 14px;
-            border-radius: 999px;
+        .price small {
             font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gray);
         }
         
-        .no-results {
-            text-align: center;
-            color: var(--gray);
-            margin-top: 1.5rem;
+        .btn-sm {
+            padding: 7px 16px;
+            font-size: 0.78rem;
         }
         
         footer {
-            border-top: 1px solid var(--border);
-            padding: 2rem;
-            text-align: center;
-            color: var(--gray);
-            font-size: 0.8rem;
+            background: #020617;
+            color: #9ca3af;
+            padding: 2.5rem 0 2rem 0;
+            margin-top: 1rem;
+            border-top: 1px solid #1f2937;
+        }
+        
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .footer-inner a {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        .footer-inner a:hover {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .page-hero {
+                margin-top: 1.8rem;
+                gap: 1rem;
+            }
+            .page-hero-text h1 {
+                font-size: 1.7rem;
+            }
+            .page-hero-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .search-input {
+                flex: 1;
+                min-width: 0;
+            }
+            .filter-content {
+                width: 85vw;
+                max-width: 360px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-details {
+                padding: 1.2rem;
+            }
+            .car-img {
+                height: 190px;
+            }
+            .page-hero-text p {
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
 
 <body>
-
     <!-- NAV -->
     <nav>
         <div class="logo">Car<span>Space</span></div>
         <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a class="active">Browse</a></li>
+            <li><a href="browse.html" class="active">Browse</a></li>
             <li><a href="wishlist.html">Saved</a></li>
-            <li><a href="#" class="btn">Login</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html" class="btn">Login</a></li>
+            <li><a href="checkout.html" class="btn">Checkout</a></li>
         </ul>
     </nav>
 
-    <!-- HERO -->
+    <!-- PAGE HEADER -->
     <section class="page-hero">
-        <div>
-            <h1>Available cars near you</h1>
-            <p>Search cars by brand or model</p>
+        <div class="page-hero-text">
+            <h1>🏎️ Find Your Perfect Car</h1>
+            <p>Browse curated cars with advanced filtering and real‑time availability.</p>
         </div>
-        <div>
-            <input id="searchBox" class="search-input" placeholder="Search Tesla, BMW..." />
-            <span class="filter-pill" id="resultCount">0 cars</span>
+        <div class="page-hero-actions">
+            <input type="text" id="searchBox" class="search-input" placeholder="Search Tesla, BMW, SUV..." />
+            <button class="filter-toggle" onclick="openFilterPanel()">⚙️ Advanced Filters</button>
+            <div class="filter-pill">
+                <span id="resultCount">0 cars</span>
+            </div>
         </div>
     </section>
+
+    <!-- FILTER PANEL -->
+    <div id="filterPanel" class="filter-panel">
+        <div class="filter-content">
+            <div class="filter-header">
+                <h2>Filters</h2>
+                <button class="filter-close" onclick="closeFilterPanel()">✕</button>
+            </div>
+
+            <div class="filter-group">
+                <label>🏭 Brand</label>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterTesla" value="Tesla" onchange="applyFilters()">
+                        <label for="filterTesla">Tesla</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterBMW" value="BMW" onchange="applyFilters()">
+                        <label for="filterBMW">BMW</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterAudi" value="Audi" onchange="applyFilters()">
+                        <label for="filterAudi">Audi</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterMercedes" value="Mercedes" onchange="applyFilters()">
+                        <label for="filterMercedes">Mercedes</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>⛽ Fuel Type</label>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterElectric" value="Electric" onchange="applyFilters()">
+                        <label for="filterElectric">Electric</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterPetrol" value="Petrol" onchange="applyFilters()">
+                        <label for="filterPetrol">Petrol</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterDiesel" value="Diesel" onchange="applyFilters()">
+                        <label for="filterDiesel">Diesel</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterHybrid" value="Hybrid" onchange="applyFilters()">
+                        <label for="filterHybrid">Hybrid</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>💰 Price Range (Lakhs)</label>
+                <div class="filter-range">
+                    <input type="number" id="priceMin" placeholder="Min" onchange="applyFilters()">
+                    <span>-</span>
+                    <input type="number" id="priceMax" placeholder="Max" onchange="applyFilters()">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>📅 Year Range</label>
+                <div class="filter-range">
+                    <input type="number" id="yearMin" placeholder="Min" onchange="applyFilters()">
+                    <span>-</span>
+                    <input type="number" id="yearMax" placeholder="Max" onchange="applyFilters()">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>🚗 Vehicle Type</label>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterSUV" value="SUV" onchange="applyFilters()">
+                        <label for="filterSUV">SUV</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterSedan" value="Sedan" onchange="applyFilters()">
+                        <label for="filterSedan">Sedan</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="filterHatchback" value="Hatchback" onchange="applyFilters()">
+                        <label for="filterHatchback">Hatchback</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button class="filter-apply" onclick="applyFilters()">Apply Filters</button>
+                <button class="filter-reset" onclick="resetFilters()">Reset</button>
+            </div>
+        </div>
+        <div style="flex: 1; cursor: pointer;" onclick="closeFilterPanel()"></div>
+    </div>
 
     <!-- GRID -->
     <div class="container">
         <div id="carGrid" class="car-grid"></div>
-        <p id="noResults" class="no-results" style="display:none;">No cars found</p>
+        <p id="noResults" class="no-results" style="display:none;">
+            No cars match your search. Try adjusting your filters.
+        </p>
     </div>
 
-    <footer>© 2024 CarSpace</footer>
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <span>&copy; 2024 CarSpace Inc. All rights reserved.</span>
+            <span>
+                <a href="about.html">About</a> •
+                <a href="contact.html">Contact</a> •
+                <a href="index.html">Home</a>
+            </span>
+        </div>
+    </footer>
 
+    <script src="js/api.js"></script>
+    <script src="js/browse.js"></script>
     <script>
-        const cars = [{
-            id: 1,
-            make: "Tesla",
-            model: "Model 3",
-            year: 2022,
-            price: 120,
-            fuel: "Electric",
-            img: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?q=80&w=800"
-        }, {
-            id: 2,
-            make: "BMW",
-            model: "X3",
-            year: 2021,
-            price: 110,
-            fuel: "Diesel",
-            img: "https://images.unsplash.com/photo-1542365970-a92647e52b88?q=80&w=800"
-        }, {
-            id: 3,
-            make: "Audi",
-            model: "A6",
-            year: 2020,
-            price: 130,
-            fuel: "Diesel",
-            img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=800"
-        }, {
-            id: 4,
-            make: "Hyundai",
-            model: "Creta",
-            year: 2022,
-            price: 42,
-            fuel: "Petrol",
-            img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=800"
-        }, {
-            id: 5,
-            make: "Tata",
-            model: "Nexon EV",
-            year: 2023,
-            price: 30,
-            fuel: "Electric",
-            img: "https://images.unsplash.com/photo-1594501581721-9f4b87e3a26b?q=80&w=800"
-        }];
-
-        localStorage.setItem("cars_db", JSON.stringify(cars));
-        if (!localStorage.getItem("wishlist_db")) {
-            localStorage.setItem("wishlist_db", JSON.stringify([]));
+        function openFilterPanel() {
+            document.getElementById('filterPanel').classList.add('active');
         }
 
-        const carGrid = document.getElementById("carGrid");
-        const searchBox = document.getElementById("searchBox");
-        const resultCount = document.getElementById("resultCount");
-        const noResults = document.getElementById("noResults");
+        function closeFilterPanel() {
+            document.getElementById('filterPanel').classList.remove('active');
+        }
 
-        const getWishlist = () => JSON.parse(localStorage.getItem("wishlist_db"));
+        function applyFilters() {
+            const brands = Array.from(document.querySelectorAll('input[id^="filter"][id$="Tesla"], input[id^="filter"][id$="BMW"], input[id^="filter"][id$="Audi"], input[id^="filter"][id$="Mercedes"]'))
+                .filter(el => el.checked)
+                .map(el => el.value);
+            
+            const fuels = Array.from(document.querySelectorAll('input[id^="filterElectric"], input[id^="filterPetrol"], input[id^="filterDiesel"], input[id^="filterHybrid"]'))
+                .filter(el => el.checked)
+                .map(el => el.value);
+            
+            const types = Array.from(document.querySelectorAll('input[id^="filterSUV"], input[id^="filterSedan"], input[id^="filterHatchback"]'))
+                .filter(el => el.checked)
+                .map(el => el.value);
 
-        function renderCars(text = "") {
-            const wishlist = getWishlist();
-            const list = cars.filter(c =>
-                (c.make + c.model).toLowerCase().includes(text.toLowerCase())
-            );
+            const priceMin = parseFloat(document.getElementById('priceMin').value) || 0;
+            const priceMax = parseFloat(document.getElementById('priceMax').value) || Infinity;
+            const yearMin = parseInt(document.getElementById('yearMin').value) || 0;
+            const yearMax = parseInt(document.getElementById('yearMax').value) || Infinity;
 
-            carGrid.innerHTML = "";
-            resultCount.textContent = `${list.length} cars`;
+            let filtered = getCars();
 
-            if (!list.length) {
-                noResults.style.display = "block";
-                return;
+            if (brands.length > 0) {
+                filtered = filtered.filter(car => brands.some(b => car.make.includes(b)));
             }
-            noResults.style.display = "none";
+            if (fuels.length > 0) {
+                filtered = filtered.filter(car => fuels.includes(car.fuel));
+            }
+            if (types.length > 0) {
+                filtered = filtered.filter(car => types.some(t => car.type?.includes(t)));
+            }
+            filtered = filtered.filter(car => car.price >= priceMin && car.price <= priceMax);
+            filtered = filtered.filter(car => car.year >= yearMin && car.year <= yearMax);
 
-            list.forEach(car => {
-                carGrid.innerHTML += `
-        <div class="car-card">
-          <div style="position:relative">
-            <img src="${car.img}" class="car-img">
-            <button class="save-btn ${wishlist.includes(car.id) ? "saved" : ""}" onclick="toggleSave(${car.id})">
-              ${wishlist.includes(car.id) ? "♥ Saved" : "♡ Save"}
-            </button>
-          </div>
-          <div class="card-details">
-            <div class="card-title">${car.make} ${car.model}</div>
-            <div class="card-sub">${car.year} • ${car.fuel}</div>
-            <div class="card-footer">
-              <span class="price">₹${car.price}L</span>
-              <button class="btn-outline">View</button>
-            </div>
-          </div>
-        </div>`;
-            });
-
-            reveal();
+            const grid = document.getElementById("carGrid");
+            const noResults = document.getElementById("noResults");
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                noResults.style.display = "block";
+            } else {
+                grid.innerHTML = filtered.map(car => generateCardHTML(car, getWishlist().includes(car.id))).join("");
+                noResults.style.display = "none";
+                document.getElementById("resultCount").textContent = `${filtered.length} cars`;
+            }
+            
+            closeFilterPanel();
         }
 
-        function toggleSave(id) {
-            let wishlist = getWishlist();
-            wishlist = wishlist.includes(id) ?
-                wishlist.filter(x => x !== id) : [...wishlist, id];
-            localStorage.setItem("wishlist_db", JSON.stringify(wishlist));
-            renderCars(searchBox.value);
+        function resetFilters() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            document.getElementById('priceMin').value = '';
+            document.getElementById('priceMax').value = '';
+            document.getElementById('yearMin').value = '';
+            document.getElementById('yearMax').value = '';
+            renderCars();
         }
 
-        function reveal() {
-            document.querySelectorAll(".car-card").forEach((c, i) => {
-                setTimeout(() => c.classList.add("reveal-visible"), i * 80);
-            });
-        }
-
-        searchBox.addEventListener("input", e => renderCars(e.target.value));
-        renderCars();
+        // Initialize on load
+        loadData().then(() => {
+            renderCars();
+            document.getElementById("resultCount").textContent = `${getCars().length} cars`;
+        });
     </script>
-
 </body>
-
 </html>

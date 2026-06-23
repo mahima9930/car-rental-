@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CarSpace | Premium Car Rentals</title>
 
-    <!-- Google Font -->
+
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
 
-    <!-- Swiper CSS -->
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
 
     <style>
@@ -97,7 +97,6 @@
             background: var(--primary);
             color: #0f172a;
         }
-        /* NAVBAR */
         
         nav.nav {
             position: sticky;
@@ -160,7 +159,6 @@
         .nav-link.active::after {
             width: 100%;
         }
-        /* MOBILE NAV */
         
         .nav-toggle {
             display: none;
@@ -209,7 +207,6 @@
         .nav-toggle.active span::after {
             transform: translateY(-6px) rotate(-45deg);
         }
-        /* HERO */
         
         .hero {
             position: relative;
@@ -309,7 +306,6 @@
             color: var(--primary);
             transform: scale(1.05);
         }
-        /* SECTION HEADERS */
         
         .section-head {
             text-align: center;
@@ -326,7 +322,6 @@
             color: var(--text-muted);
             font-size: 0.98rem;
         }
-        /* GRID LAYOUTS */
         
         .steps-grid {
             display: grid;
@@ -347,7 +342,6 @@
                 gap: 2.5rem;
             }
         }
-        /* CARD‑LIKE BLOCKS */
         
         .step-card,
         .testimonial-card {
@@ -410,7 +404,6 @@
             font-size: 0.95rem;
             text-align: center;
         }
-        /* FEATURE BLOCK */
         
         .bg-block {
             background: #020617;
@@ -442,7 +435,6 @@
             color: var(--text-muted);
             font-size: 0.95rem;
         }
-        /* TESTIMONIALS */
         
         .section-title {
             text-align: center;
@@ -488,7 +480,6 @@
             font-size: 0.8rem;
             color: var(--text-muted);
         }
-        /* FOOTER */
         
         footer {
             background: #020617;
@@ -542,7 +533,6 @@
             font-size: 0.85rem;
             color: var(--text-muted);
         }
-        /* SCROLL‑REVEAL */
         
         .reveal {
             opacity: 0;
@@ -566,7 +556,6 @@
             opacity: 1;
             transform: translate(0, 0) scale(1);
         }
-        /* KEYFRAMES */
         
         @keyframes heroFadeIn {
             0% {
@@ -588,7 +577,6 @@
                 transform: translateY(-4px);
             }
         }
-        /* RESPONSIVE */
         
         @media (max-width: 900px) {
             nav.nav {
@@ -651,7 +639,7 @@
 </head>
 
 <body>
-    <!-- NAVBAR -->
+
     <nav class="nav">
         <div class="logo">Car<span>Space</span></div>
 
@@ -669,7 +657,7 @@
         </ul>
     </nav>
 
-    <!-- HERO -->
+
     <header class="hero" id="top">
         <div class="hero-overlay"></div>
 
@@ -721,7 +709,7 @@
         </div>
     </header>
 
-    <!-- HOW IT WORKS -->
+
     <section class="container" id="how">
         <div class="section-head reveal">
             <h2>How it works</h2>
@@ -747,7 +735,6 @@
         </div>
     </section>
 
-    <!-- POPULAR CATEGORIES -->
     <section class="container">
         <div class="section-head reveal">
             <h2>Popular categories</h2>
@@ -777,8 +764,6 @@
             </div>
         </div>
     </section>
-
-    <!-- FEATURE BLOCK -->
     <section class="bg-block">
         <div class="container feature-grid">
             <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto-format&fit=crop" alt="Luxury Car" class="feature-img reveal-left" />
@@ -811,7 +796,6 @@
         </div>
     </section>
 
-    <!-- WHY CHOOSE CARSPACE -->
     <section class="container">
         <div class="section-head reveal">
             <h2>Why drivers love CarSpace</h2>
@@ -841,8 +825,6 @@
             </div>
         </div>
     </section>
-
-    <!-- TESTIMONIALS -->
     <section class="container">
         <h2 class="section-title reveal">Loved by thousands</h2>
         <div class="testimonial-grid">
@@ -886,8 +868,6 @@
             </div>
         </div>
     </section>
-
-    <!-- STATS / CTA -->
     <section class="bg-block">
         <div class="container feature-grid">
             <div class="feature-content reveal-left">
@@ -911,7 +891,7 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
+
     <footer>
         <div class="container footer-grid">
             <div class="footer-col">
@@ -954,10 +934,10 @@
         </div>
     </footer>
 
-    <!-- Swiper JS -->
+
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
-    <!-- Main JS -->
+
     <script>
         const heroSwiper = new Swiper(".mySwiper", {
             spaceBetween: 30,

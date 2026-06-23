@@ -537,24 +537,19 @@
 
   <div class="container" id="checkoutArea"></div>
 
+  <script src="js/api.js"></script>
   <script>
-    // Example data to test (remove in integration)
-    if (!localStorage.getItem("selectedCar")) {
-      localStorage.setItem("selectedCar", JSON.stringify({
-        id: 1,
-        make: "Tesla",
-        model: "Model 3",
-        year: 2022,
-        price: 120,
-        km: "12,000",
-        fuel: "Electric",
-        img: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?q=80&w=800&auto=format&fit=crop"
-      }));
-    }
-
     const checkoutArea = document.getElementById("checkoutArea");
 
-    function getSelectedCar() {
+    async function getSelectedCar() {
+      const id = new URLSearchParams(location.search).get("id");
+      if (id) {
+        try {
+          return await CarSpaceAPI.getCar(id);
+        } catch {
+          return null;
+        }
+      }
       const raw = localStorage.getItem("selectedCar");
       if (!raw) return null;
       try { return JSON.parse(raw); } catch { return null; }
@@ -888,8 +883,8 @@
       }
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const car = getSelectedCar();
+    document.addEventListener("DOMContentLoaded", async () => {
+      const car = await getSelectedCar();
       if (!car) renderEmptyState();
       else renderCheckout(car);
     });
